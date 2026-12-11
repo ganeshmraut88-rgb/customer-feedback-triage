@@ -21,7 +21,7 @@ def main():
         print(f"Missing required portfolio files: {', '.join(missing_files)}", file=sys.stderr)
         return 1
 
-    with BLUEPRINT.open(encoding="utf-8") as blueprint_file:
+    with BLUEPRINT.open(encoding="utf-8-sig") as blueprint_file:
         blueprint = json.load(blueprint_file)
     if not isinstance(blueprint, dict):
         print("Sanitized Make.com blueprint must contain a JSON object.", file=sys.stderr)
