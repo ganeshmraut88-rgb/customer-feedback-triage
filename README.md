@@ -32,6 +32,12 @@ Google Sheets: Update a Row
 
 The baseline scenario contains exactly four modules. It has no loops and no error-handling branch. The schedule was set to every 15 minutes in the screenshot, while the scenario status was **Inactive**. Do not interpret the schedule selection as an active automation.
 
+## Interactive prototype
+
+[Open the interactive feedback triage demo](https://ganeshmraut88-rgb.github.io/customer-feedback-triage/).
+
+Click **Run once** to simulate the four steps using the sanitized Make.com blueprint and 20 synthetic review rows. The demo applies simple local rules to create illustrative labels, displays the results in a spreadsheet-style table, and can download them as an Excel workbook. It does **not** execute the Make.com scenario, call Gemini, or read/write Google Sheets. The labels are not model output, validated outcomes, or an accuracy benchmark.
+
 ### Make.com modules
 
 1. **Google Sheets — Search Rows:** Retrieves customer review rows for processing.
@@ -133,6 +139,7 @@ customer-feedback-triage/
 ├── README.md
 ├── PROJECT_BRIEF (1).md       # Source brief currently in this workspace
 ├── make-workflow/              # Make.com blueprint and documentation
+├── prototype/                  # Interactive local-only workflow simulation
 ├── sample-data/                # Synthetic illustrative CSV data
 └── screenshots/                # Existing screenshots pending privacy review
 ```

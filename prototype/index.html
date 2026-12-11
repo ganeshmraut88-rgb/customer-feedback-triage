@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive local demo of the Customer Feedback Triage Make.com workflow.">
+    <title>Customer Feedback Triage | Interactive Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Customer Feedback Triage home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span>Feedback <strong>Desk</strong></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#results">Results</a>
+        <a class="top-link" href="https://github.com/ganeshmraut88-rgb/customer-feedback-triage/blob/main/README.md">Project brief <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> INTERACTIVE PROTOTYPE <span class="eyebrow-divider">/</span> LOCAL DEMO</p>
+          <h1>Make every piece of feedback easier to act on.</h1>
+          <p class="hero-description">See how a review moves through the Customer Feedback Triage workflow, from a raw comment to structured themes and follow-up signals.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="run-once" type="button" disabled>
+              <span class="play-icon" aria-hidden="true">▶</span>
+              <span>Run once</span>
+            </button>
+            <a class="button button-secondary" href="#results">View the output <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="demo-disclaimer"><strong>Demo only.</strong> Uses synthetic sample reviews and local rule-based labels. It does not call Make.com, Gemini, or Google Sheets.</p>
+        </div>
+
+        <aside class="run-card" aria-labelledby="run-card-title">
+          <div class="run-card-heading">
+            <div>
+              <p class="card-kicker">MAKE.COM SCENARIO</p>
+              <h2 id="run-card-title">Feedback Triage Agent</h2>
+            </div>
+            <span class="connection-pill"><span class="status-dot"></span><span id="asset-status">Loading demo files</span></span>
+          </div>
+          <div class="scenario-meta">
+            <span><span class="meta-icon" aria-hidden="true">▤</span> <span id="review-count">—</span> synthetic rows</span>
+            <span><span class="meta-icon" aria-hidden="true">◷</span> One-time demo run</span>
+          </div>
+          <ol class="workflow-list" id="workflow-stages" aria-label="Workflow stages">
+            <li class="workflow-placeholder">Loading stages from the sanitized blueprint…</li>
+          </ol>
+          <p class="run-card-note">The module sequence is read from the sanitized Make.com blueprint. Each step is simulated in this browser.</p>
+        </aside>
+      </section>
+
+      <section class="metrics" aria-label="Demo summary">
+        <article class="metric-card">
+          <span class="metric-label">REVIEWS IN SAMPLE</span>
+          <strong id="metric-reviews">—</strong>
+          <span class="metric-note">Synthetic input rows</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">NEGATIVE SIGNALS</span>
+          <strong id="metric-negative">—</strong>
+          <span class="metric-note">Illustrative rule-based labels</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">FEATURE REQUESTS</span>
+          <strong id="metric-requests">—</strong>
+          <span class="metric-note">Detected in the demo sample</span>
+        </article>
+        <article class="metric-card metric-status">
+          <span class="metric-label">RUN STATUS</span>
+          <strong id="run-status">Not run</strong>
+          <span class="metric-note" id="run-status-note">Ready when you are</span>
+        </article>
+      </section>
+
+      <section class="results-section" id="workflow">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">FROM COMMENT TO CONTEXT</p>
+            <h2>Follow the workflow</h2>
+          </div>
+          <p>Click <strong>Run once</strong> to simulate all four blueprint modules in sequence.</p>
+        </div>
+        <div class="flow-strip" aria-label="Workflow overview">
+          <div class="flow-node"><span class="flow-number">01</span><span>Find reviews</span></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node"><span class="flow-number">02</span><span>Classify feedback</span></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node"><span class="flow-number">03</span><span>Parse fields</span></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node"><span class="flow-number">04</span><span>Preview sheet</span></div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progress-bar"></span></div>
+        <p class="live-message" id="live-message" aria-live="polite">Load the demo files, then run the workflow to see the simulated steps.</p>
+      </section>
+
+      <section class="results-section table-section" id="results">
+        <div class="section-heading results-heading">
+          <div>
+            <p class="section-kicker">SPREADSHEET PREVIEW</p>
+            <h2>Review classifications</h2>
+            <p class="table-caption">A local preview of the output columns. Nothing is written to Google Sheets.</p>
+          </div>
+          <button class="button button-secondary download-button" id="download-xlsx" type="button" disabled>
+            <span aria-hidden="true">↓</span> Download Excel
+          </button>
+        </div>
+
+        <div class="table-controls">
+          <label class="search-control">
+            <span class="visually-hidden">Search reviews</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="search-reviews" type="search" placeholder="Search reviews" disabled>
+          </label>
+          <label class="filter-control">
+            <span class="visually-hidden">Filter by sentiment</span>
+            <select id="sentiment-filter" disabled>
+              <option value="all">All sentiments</option>
+              <option value="Positive">Positive</option>
+              <option value="Neutral">Neutral</option>
+              <option value="Negative">Negative</option>
+            </select>
+          </label>
+          <span class="result-count" id="result-count">Run the demo to populate the sheet</span>
+        </div>
+
+        <div class="table-shell">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Review ID</th>
+                  <th scope="col">Review</th>
+                  <th scope="col">Theme</th>
+                  <th scope="col">Sentiment</th>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Feature request</th>
+                  <th scope="col">Processed</th>
+                </tr>
+              </thead>
+              <tbody id="results-body">
+                <tr class="empty-row">
+                  <td colspan="7">
+                    <span class="empty-icon" aria-hidden="true">▤</span>
+                    <strong>Your spreadsheet preview will appear here</strong>
+                    <span>Run the local demo to process the 20 synthetic review rows.</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p class="table-footnote">Labels are illustrative, generated by simple local rules for this prototype. They are not Gemini classifications, validated outcomes, or an accuracy benchmark.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Customer Feedback Triage · Interactive prototype</span>
+      <span>Built from the sanitized Make.com blueprint and synthetic sample data</span>
+    </footer>
+  </body>
+</html>

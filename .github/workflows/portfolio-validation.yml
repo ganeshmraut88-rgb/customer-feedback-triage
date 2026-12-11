@@ -19,5 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Check prototype JavaScript
+        run: node --check prototype/app.js
       - name: Validate portfolio files
         run: python scripts/validate_portfolio.py

@@ -12,9 +12,13 @@ SAMPLE_CSV = ROOT / "sample-data" / "sample-reviews.csv"
 def main():
     required_files = [
         ROOT / "README.md",
+        ROOT / ".github" / "workflows" / "pages.yml",
         ROOT / "make-workflow" / "README.md",
         BLUEPRINT,
         SAMPLE_CSV,
+        ROOT / "prototype" / "index.html",
+        ROOT / "prototype" / "styles.css",
+        ROOT / "prototype" / "app.js",
     ]
     missing_files = [str(path.relative_to(ROOT)) for path in required_files if not path.is_file()]
     if missing_files:
@@ -25,6 +29,16 @@ def main():
         blueprint = json.load(blueprint_file)
     if not isinstance(blueprint, dict):
         print("Sanitized Make.com blueprint must contain a JSON object.", file=sys.stderr)
+        return 1
+    expected_modules = [
+        "google-sheets:filterRows",
+        "http:MakeRequest",
+        "json:ParseJSON",
+        "google-sheets:updateRow",
+    ]
+    modules = [step.get("module") for step in blueprint.get("flow", [])]
+    if modules != expected_modules:
+        print("Sanitized Make.com blueprint module sequence does not match the demo.", file=sys.stderr)
         return 1
 
     with SAMPLE_CSV.open(newline="", encoding="utf-8") as csv_file:
