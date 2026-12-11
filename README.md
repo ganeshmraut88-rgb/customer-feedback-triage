@@ -2,6 +2,8 @@
 
 A Make.com workflow that uses Google Gemini to classify customer reviews and writes the structured result back to the matching Google Sheets row. The Make.com workflow has been successfully tested with 20 review rows. The scenario was inactive in the supplied screenshot, so this documents a successful test execution, not a currently active scheduled automation.
 
+[![Portfolio validation](https://github.com/ganeshmraut88-rgb/customer-feedback-triage/actions/workflows/portfolio-validation.yml/badge.svg?branch=main)](https://github.com/ganeshmraut88-rgb/customer-feedback-triage/actions/workflows/portfolio-validation.yml)
+
 > **Evidence and privacy:** A sanitized Make.com blueprint is included. The original export is excluded from Git. Existing screenshots still need privacy review before public sharing.
 
 ## Problem statement
